@@ -193,12 +193,12 @@
 <script setup lang="ts" generic="T extends Record<string, any>">
 import { ref, computed, watch, onMounted } from 'vue'
 
-interface TableHeader {
+export interface TableHeader {
   label: string
   key: string
 }
 
-interface Props {
+export interface Props<T = Record<string, any>> {
   title: string
   headers: TableHeader[]
   data: T[]
@@ -210,7 +210,7 @@ interface PageChangeDetail {
   page?: number
 }
 
-const props = withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props<T>>(), {
   expandableKey: 'details',
 })
 

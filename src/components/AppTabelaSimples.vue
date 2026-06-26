@@ -22,17 +22,17 @@
 </template>
 
 <script setup lang="ts" generic="T extends Record<string, any>">
-interface TableHeader {
+export interface TableHeader {
   label: string
   key: string
 }
 
-interface Props {
+export interface Props<T = Record<string, any>> {
   headers: TableHeader[]
   data: T[]
 }
 
-defineProps<Props>()
+defineProps<Props<T>>()
 </script>
 
 <style scoped>
